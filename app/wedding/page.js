@@ -342,7 +342,7 @@ export default function WeddingPage() {
               <div className="std-detail-item">
                 <div className="std-icon">📍</div>
                 <span className="std-detail-label">Venue</span>
-                <span className="std-detail-value">TBA</span>
+                <span className="std-detail-value">El Gawhara Hall</span>
               </div>
             </div>
           </div>
@@ -419,9 +419,9 @@ export default function WeddingPage() {
               <div className="ceremony-detail">
                 <strong>Saturday, June 6, 2026</strong>
                 {' '}7:00 PM<br/>
-                <strong>Venue Name</strong>
-                {' '}Address Line 1<br/>
-                City, Country
+                <strong>El Gawhara Hall</strong>
+                {' '}Infantry House<br/>
+                Cairo, Egypt
               </div>
             </div>
           </div>
