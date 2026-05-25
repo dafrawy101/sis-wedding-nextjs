@@ -1,0 +1,336 @@
+/* ================================================
+   ENVELOPE PAGE — Styles
+   ================================================ */
+
+/* Page setup */
+.envelope-page {
+  background: radial-gradient(ellipse at 50% 60%, #f5ede3 0%, #ede0d4 40%, #dfd0c4 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Petals */
+#petals-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Scene */
+.envelope-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Hint text (top) */
+.hint-text {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: fadeIn 1.5s ease 0.5s both;
+}
+
+.hint-icon { font-size: 1rem; }
+
+/* Envelope wrapper */
+.envelope-wrapper {
+  perspective: 1200px;
+  animation: fadeInUp 1s ease 0.3s both;
+}
+
+/* ---- The Envelope ---- */
+.envelope {
+  width: min(500px, 90vw);
+  height: min(360px, 65vw);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover { transform: scale(1.02) translateY(-4px); }
+.envelope.opening { cursor: default; pointer-events: none; }
+
+/* Back (base) */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #e8d5c4 0%, #ddc9b6 60%, #d4bca6 100%);
+  border-radius: 4px 4px 12px 12px;
+  box-shadow:
+    0 30px 80px rgba(100, 70, 50, 0.25),
+    0 8px 20px rgba(100, 70, 50, 0.15),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+/* Body panels (V-fold sides) */
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4px 4px 12px 12px;
+}
+
+.envelope-body-left {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 0 0 min(360px,65vw) min(260px,48vw);
+  border-color: transparent transparent #d9c9b8 transparent;
+  opacity: 0.6;
+}
+
+.envelope-body-right {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: min(360px,65vw) 0 0 min(260px,48vw);
+  border-color: transparent transparent transparent #d0bfad;
+  opacity: 0.6;
+}
+
+.envelope-body-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 55%;
+  background: linear-gradient(180deg, #dcc8b4 0%, #d0baa4 100%);
+}
+
+/* Top flap */
+.envelope-flap {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 52%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+}
+
+.flap-inner {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #f0e2d4 0%, #e2cfbd 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 2px 12px rgba(100,70,50,0.1);
+}
+
+/* Flap open state */
+.envelope.opening .envelope-flap,
+.envelope.opened .envelope-flap {
+  transform: rotateX(-180deg);
+}
+
+/* Letter inside */
+.envelope-letter {
+  position: absolute;
+  left: 8%; right: 8%;
+  bottom: 6%;
+  height: 88%;
+  background: linear-gradient(180deg, #fffdf8 0%, #faf5ed 100%);
+  border-radius: 3px;
+  box-shadow: 0 4px 20px rgba(100, 70, 50, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transform: translateY(0);
+  transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s;
+  overflow: hidden;
+}
+
+.envelope-letter::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rose-light), var(--gold), var(--rose-light));
+}
+
+.envelope.opened .envelope-letter {
+  transform: translateY(-90%);
+}
+
+/* Letter content */
+.letter-content {
+  text-align: center;
+  padding: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease 1.2s, transform 0.6s ease 1.2s;
+}
+
+.envelope.opened .letter-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-small {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+}
+
+.letter-names {
+  font-size: clamp(1.8rem, 6.5vw, 3rem);
+  color: var(--charcoal);
+  line-height: 1;
+  margin: 6px 0 4px;
+}
+
+.letter-names span { color: var(--gold); }
+
+.letter-date {
+  font-family: var(--font-serif);
+  font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+  letter-spacing: 0.25em;
+  color: var(--rose-dark);
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+/* Wax seal */
+.wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  cursor: pointer;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, opacity 0.4s ease;
+}
+
+.wax-seal:hover { transform: translate(-50%, -50%) scale(1.1); }
+
+.seal-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(200, 169, 110, 0.5);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.seal-ring-2 { animation-delay: 1s; }
+
+.wax-seal > :not(.seal-ring) {
+  position: relative;
+  z-index: 2;
+}
+
+.seal-monogram {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e8c87a, #b8882a 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.95);
+  letter-spacing: 0.05em;
+  box-shadow:
+    0 6px 20px rgba(184, 136, 42, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.3),
+    inset 0 -2px 4px rgba(0,0,0,0.15);
+  user-select: none;
+}
+
+.seal-monogram span {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.7);
+  margin: 0 1px;
+}
+
+.wax-seal.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+/* Tap prompt */
+.tap-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: fadeIn 1.5s ease 1.5s both;
+}
+
+.tap-prompt p {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+.tap-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  position: relative;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.tap-prompt.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Page transition overlay */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: var(--cream);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+}
+
+.page-transition.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ---- Petals ---- */
+.petal-el {
+  position: absolute;
+  font-size: 1rem;
+  opacity: 0;
+  animation: floatPetal linear infinite;
+  will-change: transform, opacity;
+}
